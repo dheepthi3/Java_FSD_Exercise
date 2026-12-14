@@ -1,10 +1,18 @@
+
 package com.training.employee_management.model;
 
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "employees")
 public class Employee {
+
+    @Id
     private Integer employeeId;
+
     private String firstName;
     private String lastName;
     private String email;
@@ -23,11 +31,12 @@ public class Employee {
 
     public Employee() {}
 
-    public Employee(Integer employeeId, String firstName, String lastName, String email,
-                    String mobileNumber, LocalDate dateOfBirth, String gender,
-                    String department, String designation, Double salary,
-                    LocalDate joiningDate, String employmentType, Integer experience,
-                    List<String> skills, String pinCode, String address) {
+    public Employee(Integer employeeId, String firstName, String lastName,
+                    String email, String mobileNumber, LocalDate dateOfBirth,
+                    String gender, String department, String designation,
+                    Double salary, LocalDate joiningDate, String employmentType,
+                    Integer experience, List<String> skills, String pinCode,
+                    String address) {
         this.employeeId = employeeId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -41,7 +50,7 @@ public class Employee {
         this.joiningDate = joiningDate;
         this.employmentType = employmentType;
         this.experience = experience;
-        this.skills = List.copyOf(skills);
+        this.skills = skills == null ? List.of() : List.copyOf(skills);
         this.pinCode = pinCode;
         this.address = address;
     }
@@ -73,7 +82,9 @@ public class Employee {
     public Integer getExperience() { return experience; }
     public void setExperience(Integer experience) { this.experience = experience; }
     public List<String> getSkills() { return skills; }
-    public void setSkills(List<String> skills) { this.skills = List.copyOf(skills); }
+    public void setSkills(List<String> skills) {
+        this.skills = skills == null ? List.of() : List.copyOf(skills);
+    }
     public String getPinCode() { return pinCode; }
     public void setPinCode(String pinCode) { this.pinCode = pinCode; }
     public String getAddress() { return address; }
